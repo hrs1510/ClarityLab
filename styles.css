@@ -1,0 +1,306 @@
+/* styles.css — Clarity Lab
+   Komplett och responsiv grundstil för index.html
+   Kommenterar på svenska så det är lätt att anpassa. 
+*/
+
+/* ---------- Grund och återställning ---------- */
+:root{
+  --max-width:1100px;
+  --brand:#0b63ff;
+  --muted:#666666;
+  --bg:#fbfdff;
+  --card-bg:#ffffff;
+  --border:#eeeeee;
+  --radius:12px;
+  --fw-mono: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+}
+
+* { box-sizing: border-box; }
+html, body {
+  height: 100%;
+  margin: 0;
+  font-family: var(--fw-mono);
+  color: #111;
+  -webkit-font-smoothing:antialiased;
+  -moz-osx-font-smoothing:grayscale;
+  background: #ffffff;
+  line-height: 1.45;
+  font-size: 16px;
+}
+
+/* Länkstandard */
+a { color: inherit; text-decoration: none; }
+a:hover { text-decoration: underline; }
+
+/* Container som begränsar sidan */
+.container {
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: 24px;
+}
+
+/* ---------- Header / navigation ---------- */
+.site-header {
+  background: #fff;
+  border-bottom: 1px solid var(--border);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  backdrop-filter: blur(4px);
+}
+
+.header-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+/* Logotyp */
+.logo {
+  font-weight: 700;
+  font-size: 1.25rem;
+  letter-spacing: -0.02em;
+}
+
+/* Huvudnavigation — desktop */
+.main-nav {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 600;
+}
+
+.main-nav a {
+  display: inline-block;
+  padding: 10px 8px;
+  border-radius: 8px;
+  color: var(--muted);
+  transition: background .15s, color .15s, transform .08s;
+}
+
+.main-nav a:hover,
+.main-nav a:focus {
+  background: rgba(11,99,255,0.06);
+  color: var(--brand);
+  outline: none;
+  transform: translateY(-1px);
+}
+
+/* CTA i nav */
+.main-nav a.cta {
+  background: var(--brand);
+  color: #fff;
+  padding: 8px 12px;
+  border-radius: 10px;
+}
+
+/* Mobil toggle */
+.nav-toggle {
+  display: none;
+  background: none;
+  border: 0;
+  font-size: 1.25rem;
+  padding: 8px;
+  cursor: pointer;
+}
+
+/* ---------- Hero ---------- */
+.hero {
+  background: linear-gradient(135deg,#f6fbff 0%, #ffffff 100%);
+  padding: 56px 0;
+  text-align: left;
+}
+
+.hero h2 {
+  margin: 0 0 8px;
+  font-size: 2rem;
+  line-height: 1.05;
+}
+
+.hero p {
+  margin: 0 0 18px;
+  color: var(--muted);
+  max-width: 70ch;
+}
+
+/* Knappstyling */
+.btn-primary {
+  display: inline-block;
+  background: var(--brand);
+  color: #fff;
+  padding: 10px 16px;
+  border-radius: 10px;
+  text-decoration: none;
+  font-weight: 600;
+  box-shadow: 0 6px 18px rgba(11,99,255,0.12);
+}
+
+.btn-primary:hover { transform: translateY(-2px); }
+
+.btn-ghost {
+  background: transparent;
+  border: 1px solid #ddd;
+  padding: 8px 12px;
+  border-radius: 8px;
+}
+
+/* ---------- Sektioner och kort ---------- */
+.section { padding: 40px 0; }
+
+.light { background: var(--bg); }
+
+.grid {
+  display: grid;
+  gap: 20px;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+}
+
+.card {
+  padding: 18px;
+  border-radius: var(--radius);
+  background: var(--card-bg);
+  box-shadow: 0 6px 18px rgba(17,17,17,0.04);
+  border: 1px solid rgba(17,17,17,0.02);
+}
+
+/* Kortrubriker */
+.card h4 { margin-top: 0; margin-bottom: 8px; font-size: 1.05rem; }
+
+/* Kompetenslista */
+.skills {
+  list-style: none;
+  padding: 0;
+  margin: 12px 0 0;
+  display: grid;
+  gap: 10px;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+}
+
+.skills li {
+  padding: 10px;
+  border-radius: 10px;
+  background: var(--card-bg);
+  box-shadow: 0 4px 12px rgba(17,17,17,0.03);
+  border: 1px solid rgba(17,17,17,0.02);
+  color: #222;
+  font-size: 0.95rem;
+}
+
+/* Muted text */
+.muted { color: var(--muted); }
+
+/* ---------- Konsulter ---------- */
+.consultants {
+  align-items: start;
+}
+
+.consultant img {
+  width: 100%;
+  height: auto;
+  border-radius: 8px;
+  object-fit: cover;
+  display: block;
+  margin-bottom: 12px;
+}
+
+.consultant h4 { margin: 0 0 6px; }
+.role { color: var(--brand); font-weight: 600; margin-top: 6px; }
+
+/* ---------- Kontaktformulär ---------- */
+.contact-form {
+  max-width: 720px;
+  display:flex;
+  flex-direction:column;
+  gap:10px;
+}
+
+.contact-form label { font-size: 0.9rem; margin-bottom: 4px; }
+
+.contact-form input,
+.contact-form textarea,
+.contact-form select {
+  padding: 10px;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  font-size: 1rem;
+  width: 100%;
+  background: #fff;
+  transition: border-color .12s, box-shadow .12s;
+}
+
+.contact-form input:focus,
+.contact-form textarea:focus {
+  outline: none;
+  border-color: rgba(11,99,255,0.45);
+  box-shadow: 0 6px 14px rgba(11,99,255,0.06);
+}
+
+.form-actions {
+  display:flex;
+  gap:10px;
+  align-items:center;
+}
+
+/* Temporärt meddelande (skapat av JS) */
+.temp-message {
+  font-size: 0.95rem;
+}
+
+/* ---------- Footer ---------- */
+.site-footer {
+  border-top: 1px solid var(--border);
+  padding: 20px 0;
+  background: #fff;
+}
+
+.footer-inner {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:12px;
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
+/* ---------- Tillgänglighet och fokusringar ---------- */
+button:focus,
+a:focus,
+input:focus,
+textarea:focus {
+  outline: 3px solid rgba(11,99,255,0.12);
+  outline-offset: 2px;
+  border-radius: 6px;
+}
+
+/* ---------- Responsivitet ---------- */
+@media (max-width: 800px) {
+  .main-nav { display: none; } /* döljs och visas via toggle */
+  .nav-toggle { display: block; }
+
+  .hero h2 { font-size: 1.6rem; }
+  .hero { padding: 36px 0; text-align: left; }
+
+  .footer-inner { flex-direction: column; text-align: center; gap:6px; }
+}
+
+/* Extra liten skärm */
+@media (max-width: 420px) {
+  .container { padding: 16px; }
+  .hero p { font-size: 0.95rem; }
+  .main-nav a { padding: 8px; font-size: 0.95rem; }
+}
+
+/* ---------- Små UI-polish för bättre känsla ---------- */
+.card { transition: transform .12s ease, box-shadow .12s ease; }
+.card:hover { transform: translateY(-6px); box-shadow: 0 18px 40px rgba(17,17,17,0.06); }
+
+/* Se till att bilder i cards inte växer ur sina behållare */
+.card img { max-width:100%; height:auto; display:block; border-radius:8px; }
+
+/* Enkel print-stil för utdrag/utskrift */
+@media print {
+  .site-header, .main-nav, .nav-toggle, .btn-primary, .btn-ghost { display: none !important; }
+  body { background: #fff; color: #000; }
+  .container { padding: 8px; }
+}
