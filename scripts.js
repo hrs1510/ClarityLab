@@ -73,6 +73,59 @@ if (navToggle && mainNav) {
 const yearEl = qs('#year');
 if (yearEl) yearEl.textContent = String(new Date().getFullYear());
 
+/* ---------- Sign Up Form: skapa mailto-länk ---------- */
+
+const signupForm = qs('#signup-form');
+if (signupForm) {
+  signupForm.addEventListener('submit', (e) => {
+    e.preventDefault();
+
+    // Hämta fälten säkert
+    const form = e.currentTarget;
+    const name = (form.querySelector('[name="name"]') || {}).value || '';
+    const email = (form.querySelector('[name="email"]') || {}).value || '';
+    const org = (form.querySelector('[name="org"]') || {}).value || '';
+    const phone = (form.querySelector('[name="phone"]') || {}).value || '';
+    const message = (form.querySelector('[name="message"]') || {}).value || '';
+
+    // Enkel klientvalidering (utöver HTML required)
+    if (!name.trim() || !email.trim() || !org.trim()) {
+      alert('Vänligen fyll i namn, e-post och organisation.');
+      return;
+    }
+
+    // Bygg mailto
+    const to = 'sandra.svensson@medieinstitutet.se';
+    const subject = encodeURIComponent('Ny registrering från Clarity Lab');
+    const bodyParts = [
+      `Namn: ${name.trim()}`,
+      `E-post: ${email.trim()}`,
+      `Organisation: ${org.trim()}`,
+      phone.trim() ? `Telefon: ${phone.trim()}` : null,
+      '',
+      message.trim() ? 'Meddelande:' : null,
+      message.trim() ? message.trim() : null
+    ].filter(Boolean).join('\n');
+
+    const bodyEncoded = encodeMailBody(bodyParts);
+
+    // mailto-länk
+    const mailto = `mailto:${to}?subject=${subject}&body=${bodyEncoded}`;
+
+    try {
+      window.location.href = mailto;
+    } catch (err) {
+      window.open(mailto, '_self');
+    }
+
+    // Visa bekräftelse
+    showTemporaryMessage('Tack för din registrering! Din e-postklient öppnas nu.', 8000);
+    
+    // Rensa formuläret
+    form.reset();
+  });
+}
+
 /* ---------- Kontaktformulär: skapa mailto-länk ---------- */
 
 const contactForm = qs('#contact-form');

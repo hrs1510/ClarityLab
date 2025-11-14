@@ -247,6 +247,133 @@ a:hover { text-decoration: underline; }
   font-size: 0.95rem;
 }
 
+/* ---------- Main Content Section ---------- */
+.main-content {
+  min-height: 60vh;
+}
+
+.section-intro {
+  text-align: center;
+  color: var(--muted);
+  max-width: 70ch;
+  margin: 0 auto 32px;
+  font-size: 1.05rem;
+}
+
+/* ---------- Sign Up Section ---------- */
+.signup-section {
+  background: linear-gradient(135deg, #0b63ff 0%, #0849cc 100%);
+  color: #ffffff;
+  padding: 60px 0;
+  margin-top: 40px;
+}
+
+.signup-content {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 48px;
+  align-items: start;
+}
+
+.signup-text h3 {
+  font-size: 2rem;
+  margin: 0 0 16px;
+  line-height: 1.1;
+}
+
+.signup-text p {
+  font-size: 1.1rem;
+  line-height: 1.6;
+  margin-bottom: 24px;
+  opacity: 0.95;
+}
+
+.benefits {
+  list-style: none;
+  padding: 0;
+  margin: 24px 0 0;
+}
+
+.benefits li {
+  padding: 10px 0;
+  font-size: 1.05rem;
+  line-height: 1.5;
+  opacity: 0.95;
+}
+
+.signup-form-wrapper {
+  background: #ffffff;
+  border-radius: 16px;
+  padding: 32px;
+  box-shadow: 0 20px 60px rgba(0,0,0,0.2);
+}
+
+.signup-form h4 {
+  margin: 0 0 24px;
+  color: #111;
+  font-size: 1.5rem;
+}
+
+.signup-form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.signup-form label {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: #333;
+  margin-bottom: 4px;
+}
+
+.signup-form input,
+.signup-form textarea {
+  padding: 12px;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  font-size: 1rem;
+  width: 100%;
+  background: #fff;
+  transition: border-color .12s, box-shadow .12s;
+  font-family: inherit;
+}
+
+.signup-form input:focus,
+.signup-form textarea:focus {
+  outline: none;
+  border-color: var(--brand);
+  box-shadow: 0 0 0 3px rgba(11,99,255,0.1);
+}
+
+.signup-form input::placeholder,
+.signup-form textarea::placeholder {
+  color: #999;
+}
+
+.btn-large {
+  padding: 14px 24px;
+  font-size: 1.05rem;
+  width: 100%;
+  border: none;
+  cursor: pointer;
+  font-weight: 600;
+  transition: transform .12s, box-shadow .12s;
+}
+
+.btn-large:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(11,99,255,0.25);
+}
+
+.form-note {
+  font-size: 0.85rem;
+  color: #666;
+  margin: 12px 0 0;
+  text-align: center;
+  line-height: 1.4;
+}
+
 /* ---------- Footer ---------- */
 .site-footer {
   border-top: 1px solid var(--border);
@@ -282,6 +409,19 @@ textarea:focus {
   .hero { padding: 36px 0; text-align: left; }
 
   .footer-inner { flex-direction: column; text-align: center; gap:6px; }
+  
+  /* Signup section mobile */
+  .signup-content {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+  
+  .signup-text h3 { font-size: 1.6rem; }
+  .signup-text p { font-size: 1rem; }
+  
+  .signup-form-wrapper {
+    padding: 24px;
+  }
 }
 
 /* Extra liten skärm */
